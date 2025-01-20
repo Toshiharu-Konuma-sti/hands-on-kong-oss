@@ -9,11 +9,11 @@ call_path_of_setup()
 # }}}
 
 # {{{ call_curl_post_ptrn_files()
-# $1: file path (file matching pattern with "*")
-# $2: a path of API
+# $1: a directory path of setup
+# $2: a url path of API
 call_curl_post_ptrn_files()
 {
-	PATH_PATTERN=$1
+	PATH_PATTERN="$1/$2/*.json"
 	for PATHFILE in $PATH_PATTERN; do
 		API_URL=http://localhost:8001/$2
 		echo "\n--------------------------------------------------"
