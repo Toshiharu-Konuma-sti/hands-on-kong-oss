@@ -1,5 +1,6 @@
 {
   "name": "rate-limiting",
+  "instance_name": "rate-limiting_rt-local-smpl",
   "route": {
     "name": "rt-local-smpl"
   },

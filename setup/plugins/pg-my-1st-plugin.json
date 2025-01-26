@@ -1,5 +1,6 @@
 {
   "name": "my-1st-plugin",
+  "instance_name": "my-1st-plugin_rt-yjrss-cnn",
   "route": {
     "name": "rt-yjrss-cnn"
   }
