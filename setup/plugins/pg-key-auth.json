@@ -1,5 +1,6 @@
 {
   "name": "key-auth",
+  "instance_name": "key-auth_rt-yjrss-carv",
   "route": {
     "name": "rt-yjrss-carv"
   }

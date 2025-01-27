@@ -1,5 +1,6 @@
 {
   "name": "jwt",
+  "instance_name": "jwt_rt-yjrss-cancam",
   "route": {
     "name": "rt-yjrss-cancam"
   }

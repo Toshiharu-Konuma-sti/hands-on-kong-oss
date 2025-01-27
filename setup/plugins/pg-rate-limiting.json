@@ -1,9 +1,17 @@
 {
   "name": "rate-limiting",
+  "instance_name": "rate-limiting_rt-local-smpl",
   "route": {
     "name": "rt-local-smpl"
   },
   "config": {
-    "minute": 5
+    "minute": 5,
+    "policy": "redis",
+    "redis": {
+      "host": "kong-redis",
+      "server_name": "kong-redis",
+      "port": 6379,
+      "database": 1
+    }
   }
 }

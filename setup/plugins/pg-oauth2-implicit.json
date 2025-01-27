@@ -1,5 +1,6 @@
 {
   "name": "oauth2",
+  "instance_name": "oauth2_rt-yjrss-dancyu",
   "route": {
     "name": "rt-yjrss-dancyu"
   },
