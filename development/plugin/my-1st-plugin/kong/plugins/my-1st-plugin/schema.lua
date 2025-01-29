@@ -15,6 +15,13 @@ local schema = {
               default = "X-MyPlugin"
             }
           },
+          {
+            upstream_url = {
+              type = "string",
+              required = false,
+              default = "http://httpbin.org/anything"
+            }
+          },
         },
       },
     },
@@ -22,6 +29,4 @@ local schema = {
 }
 
 return schema
-
-
 
