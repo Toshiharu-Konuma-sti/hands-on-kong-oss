@@ -12,13 +12,13 @@ function MyPluginHandler:response(conf)
 
  local httpc = http.new()
 
- local res, err = httpc:request_uri("http://httpbin.org/anything", {
+ local res, err = httpc:request_uri(conf.upstream_url, {
    method = "GET",
  })
 
  if err then
    return kong.response.error(500,
-     "Error when trying to access 3rd party service: " .. err,
+     "Error when trying to access 3rd party service(url = " .. conf.upstream_url .. "): " .. err,
      { ["Content-Type"] = "text/html" })
  end
 
@@ -26,7 +26,7 @@ function MyPluginHandler:response(conf)
 
  if err then
    return kong.response.error(500,
-     "Error when decoding 3rd party service response: " .. err,
+     "Error when decoding 3rd party service response(url = " .. conf.upstream_url .. "): " .. err,
      { ["Content-Type"] = "text/html" })
  end
 
