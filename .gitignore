@@ -1,6 +1,7 @@
 
 *.swp
 
+container/gateway/
 development/plugin/*/.busted
 development/plugin/*/.editorconfig
 development/plugin/*/.gitignore
