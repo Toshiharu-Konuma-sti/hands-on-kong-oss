@@ -30,10 +30,11 @@ services:
       database:
         condition: service_healthy
 
-  gateway:
-    container_name: kong-gateway
+  gateway-cp:
+    container_name: kong-gateway-cp
     image: kong:3.7.1
     environment:
+      KONG_ROLE: control_plane
       KONG_DATABASE: ${DB_TYPE}
       KONG_PG_HOST: ${PG_HOST}
       KONG_PG_USER: ${PG_USER}
@@ -44,11 +45,13 @@ services:
       KONG_ADMIN_ERROR_LOG: /dev/stderr
       KONG_ADMIN_LISTEN: 0.0.0.0:8001, 0.0.0.0:8444 ssl
       KONG_ADMIN_GUI_URL: http://localhost:8002
+      KONG_CLUSTER_CERT: /usr/local/kong/cluster/cluster.crt
+      KONG_CLUSTER_CERT_KEY: /usr/local/kong/cluster/cluster.key
       KONG_PLUGINS: bundled,my-1st-plugin
     volumes:
+      - ./gateway/cluster:/usr/local/kong/cluster
       - ../development/plugin/my-1st-plugin/kong/plugins/my-1st-plugin/:/usr/local/share/lua/5.1/kong/plugins/my-1st-plugin
     ports:
-      - 8000:8000
       - 8443:8443
       - 127.0.0.1:8001:8001
       - 127.0.0.1:8002:8002
@@ -60,6 +63,32 @@ services:
     depends_on:
       database:
         condition: service_healthy
+
+  gateway-dp:
+    container_name: kong-gateway-dp
+    image: kong:3.7.1
+    environment:
+      KONG_ROLE: data_plane
+      KONG_DATABASE: "off"
+      KONG_PROXY_LISTEN: 0.0.0.0:8000
+      KONG_CLUSTER_CONTROL_PLANE: kong-gateway-cp:8005
+      KONG_CLUSTER_TELEMETRY_ENDPOINT: kong-gateway-cp:8006
+      KONG_CLUSTER_CERT: /usr/local/kong/cluster/cluster.crt
+      KONG_CLUSTER_CERT_KEY: /usr/local/kong/cluster/cluster.key
+      KONG_CLUSTER_DP_LABELS: deployment:local
+    volumes:
+      - ./gateway/cluster:/usr/local/kong/cluster
+    ports:
+      - 8000:8000
+    networks:
+      - internal
+      - external
+    restart: always
+    depends_on:
+      database:
+        condition: service_healthy
+      gateway-cp:
+        condition: service_started
 
   ups-web:
     container_name: kong-ups-web
