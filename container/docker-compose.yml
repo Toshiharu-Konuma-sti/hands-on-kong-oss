@@ -39,14 +39,14 @@ services:
       KONG_PG_HOST: ${PG_HOST}
       KONG_PG_USER: ${PG_USER}
       KONG_PG_PASSWORD: ${PG_PASS}
-      KONG_PROXY_ACCESS_LOG: /dev/stdout
       KONG_ADMIN_ACCESS_LOG: /dev/stdout
-      KONG_PROXY_ERROR_LOG: /dev/stderr
       KONG_ADMIN_ERROR_LOG: /dev/stderr
       KONG_ADMIN_LISTEN: 0.0.0.0:8001, 0.0.0.0:8444 ssl
       KONG_ADMIN_GUI_URL: http://localhost:8002
       KONG_CLUSTER_CERT: /usr/local/kong/cluster/cluster.crt
       KONG_CLUSTER_CERT_KEY: /usr/local/kong/cluster/cluster.key
+      KONG_CLUSTER_CONTROL_PLANE: 0.0.0.0:8005
+      KONG_CLUSTER_TELEMETRY_ENDPOINT: 0.0.0.0:8006
       KONG_PLUGINS: bundled,my-1st-plugin
     volumes:
       - ./gateway/cluster:/usr/local/kong/cluster
@@ -64,17 +64,20 @@ services:
       database:
         condition: service_healthy
 
+
   gateway-dp:
     container_name: kong-gateway-dp
     image: kong:3.7.1
     environment:
       KONG_ROLE: data_plane
       KONG_DATABASE: "off"
+      KONG_PROXY_ACCESS_LOG: /dev/stdout
+      KONG_PROXY_ERROR_LOG: /dev/stderr
       KONG_PROXY_LISTEN: 0.0.0.0:8000
-      KONG_CLUSTER_CONTROL_PLANE: kong-gateway-cp:8005
-      KONG_CLUSTER_TELEMETRY_ENDPOINT: kong-gateway-cp:8006
       KONG_CLUSTER_CERT: /usr/local/kong/cluster/cluster.crt
       KONG_CLUSTER_CERT_KEY: /usr/local/kong/cluster/cluster.key
+      KONG_CLUSTER_CONTROL_PLANE: kong-gateway-cp:8005
+      KONG_CLUSTER_TELEMETRY_ENDPOINT: kong-gateway-cp:8006
       KONG_CLUSTER_DP_LABELS: deployment:local
     volumes:
       - ./gateway/cluster:/usr/local/kong/cluster
