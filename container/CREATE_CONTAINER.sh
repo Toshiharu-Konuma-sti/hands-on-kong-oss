@@ -9,18 +9,25 @@ echo "# START SCRIPT"
 echo "############################################################"
 
 echo "\n### START: Destory existing containers ##########"
-docker-compose down
+docker-compose \
+	-f docker-compose.yml \
+	-f docker-compose-hybrid.yml \
+	down
 
 echo "\n### START: Generate a certificate/key pair ##########"
-mkdir -p $CUR_DIR/gateway/cluster
-rm -f $CUR_DIR/gateway/cluster/*
+mkdir -p $CUR_DIR/gateway-hybrid/cluster
+rm -f $CUR_DIR/gateway-hybrid/cluster/*
 docker run --rm \
-	-v $(pwd)/gateway/cluster:/usr/local/kong/cluster \
+	--name kong-generate-keypair \
+	-v $CUR_DIR/gateway-hybrid/cluster:/usr/local/kong/cluster \
 	kong:3.7.1 \
 	/bin/sh -c "cd /usr/local/kong/cluster && kong hybrid gen_cert"
 
 echo "\n### START: Create new containers ##########"
-docker-compose up -d
+docker-compose \
+	-f docker-compose.yml \
+	-f docker-compose-hybrid.yml \
+	up -d
 
 echo "\n### START: Show a list of container ##########"
 docker ps -a

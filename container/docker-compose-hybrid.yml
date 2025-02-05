@@ -1,0 +1,94 @@
+version: '3.8'
+
+services:
+
+  database-hybrid:  
+    container_name: kong-database-hybrid
+    image: postgres:13
+    environment:
+      POSTGRES_DB: ${PG_DB}
+      POSTGRES_USER: ${PG_USER}
+      POSTGRES_PASSWORD: ${PG_PASS}
+#    networks:
+#      - internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres}"]
+      interval: 5s
+      retries: 36
+
+  migration-hybrid:
+    container_name: kong-migration-hybrid
+    image: kong:3.7.1
+    command: /bin/sh -c 'kong migrations bootstrap'
+    environment:
+      KONG_DATABASE: ${DB_TYPE}
+      KONG_PG_HOST: ${PG_HOST_HYBRID}
+      KONG_PG_PASSWORD: ${PG_PASS}
+#    networks:
+#      - internal
+    depends_on:
+      database-hybrid:
+        condition: service_healthy
+
+  gateway-hybrid-cp:
+    container_name: kong-gateway-hybrid-cp
+    image: kong:3.7.1
+    environment:
+      KONG_ROLE: control_plane
+      KONG_DATABASE: ${DB_TYPE}
+      KONG_PG_HOST: ${PG_HOST_HYBRID}
+      KONG_PG_USER: ${PG_USER}
+      KONG_PG_PASSWORD: ${PG_PASS}
+      KONG_ADMIN_ACCESS_LOG: /dev/stdout
+      KONG_ADMIN_ERROR_LOG: /dev/stderr
+      KONG_ADMIN_LISTEN: 0.0.0.0:9001, 0.0.0.0:9444 ssl
+      KONG_ADMIN_GUI_URL: http://localhost:9002
+      KONG_CLUSTER_CERT: /usr/local/kong/cluster/cluster.crt
+      KONG_CLUSTER_CERT_KEY: /usr/local/kong/cluster/cluster.key
+      KONG_CLUSTER_LISTEN: 0.0.0.0:9005
+      KONG_CLUSTER_TELEMETRY_LISTEN: 0.0.0.0:9006
+      KONG_PLUGINS: bundled,my-1st-plugin
+    volumes:
+      - ./gateway-hybrid/cluster:/usr/local/kong/cluster
+      - ../development/plugin/my-1st-plugin/kong/plugins/my-1st-plugin/:/usr/local/share/lua/5.1/kong/plugins/my-1st-plugin
+    ports:
+      - 127.0.0.1:9001:9001
+      - 127.0.0.1:9002:8002
+      - 127.0.0.1:9444:9444
+#    networks:
+#      - internal
+#      - external
+    restart: always
+    depends_on:
+      database-hybrid:
+        condition: service_healthy
+
+  gateway-hybrid-dp:
+    container_name: kong-gateway-hybrid-dp
+    image: kong:3.7.1
+    environment:
+      KONG_ROLE: data_plane
+      KONG_DATABASE: "off"
+      KONG_PROXY_ACCESS_LOG: /dev/stdout
+      KONG_PROXY_ERROR_LOG: /dev/stderr
+      KONG_PROXY_LISTEN: 0.0.0.0:9000, 0.0.0.0:9443 ssl
+      KONG_CLUSTER_CERT: /usr/local/kong/cluster/cluster.crt
+      KONG_CLUSTER_CERT_KEY: /usr/local/kong/cluster/cluster.key
+      KONG_CLUSTER_CONTROL_PLANE: kong-gateway-hybrid-cp:9005
+      KONG_CLUSTER_TELEMETRY_ENDPOINT: kong-gateway-hybrid-cp:9006
+      KONG_CLUSTER_DP_LABELS: deployment:local
+    volumes:
+      - ./gateway-hybrid/cluster:/usr/local/kong/cluster
+    ports:
+      - 9443:9443
+      - 9000:9000
+#    networks:
+#      - internal
+#      - external
+    restart: always
+    depends_on:
+      database-hybrid:
+        condition: service_healthy
+      gateway-hybrid-cp:
+        condition: service_started
+

@@ -1,7 +1,7 @@
 
 *.swp
 
-container/gateway/
+container/gateway-hybrid/
 development/plugin/*/.busted
 development/plugin/*/.editorconfig
 development/plugin/*/.gitignore

@@ -18,12 +18,13 @@ call_path_of_setup()
 
 # {{{ call_curl_post_ptrn_files()
 # $1: a directory path of setup
-# $2: a url path of API
+# $2: a host to post
+# $3: a url path of API
 call_curl_post_ptrn_files()
 {
-	PATH_PATTERN="$1/$2/*.json"
+	PATH_PATTERN="$1/$3/*.json"
 	for PATHFILE in $PATH_PATTERN; do
-		API_URL=http://localhost:8001/$2
+		API_URL=http://$2/$3
 		echo "\n--------------------------------------------------"
 		echo $PATHFILE
 		curl -v -X POST \
@@ -36,14 +37,15 @@ call_curl_post_ptrn_files()
 
 # {{{ call_curl_post_credential_files()
 # $1: file path (file matching pattern with "*")
-# $2: a path of API
-# $3: user name to assign a credential
+# $2: a host to post
+# $3: a url path of API
+# $4: user name to assign a credential
 call_curl_post_credential_files()
 {
 	PATH_PATTERN=$1
 	for PATHFILE in $PATH_PATTERN; do
 		PG_NAME=`echo $PATHFILE | sed -e 's/.*\/cd-//' -e 's/\.json$//'`
-		API_URL=http://localhost:8001/$2/$3/$PG_NAME
+		API_URL=http://$2/$3/$4/$PG_NAME
 		echo "\n--------------------------------------------------"
 		echo $PATHFILE
 		curl -v -X POST \
