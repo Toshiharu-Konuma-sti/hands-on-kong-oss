@@ -18,7 +18,7 @@ services:
 
   migration:
     container_name: kong-migration
-    image: kong:3.7.1
+    image: &kongImage kong:3.7.1
     command: /bin/sh -c 'kong migrations bootstrap'
     environment:
       KONG_DATABASE: ${DB_TYPE}
@@ -32,7 +32,7 @@ services:
 
   gateway:
     container_name: kong-gateway
-    image: kong:3.7.1
+    image: *kongImage
     environment:
       KONG_DATABASE: ${DB_TYPE}
       KONG_PG_HOST: ${PG_HOST}

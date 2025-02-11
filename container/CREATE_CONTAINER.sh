@@ -12,7 +12,8 @@ echo "\n### START: Destory existing containers ##########"
 docker-compose \
 	-f docker-compose.yml \
 	-f docker-compose-hybrid.yml \
-	down
+	down \
+	--remove-orphans
 
 echo "\n### START: Generate a certificate/key pair ##########"
 mkdir -p $CUR_DIR/gateway-hybrid/cluster
@@ -27,7 +28,8 @@ echo "\n### START: Create new containers ##########"
 docker-compose \
 	-f docker-compose.yml \
 	-f docker-compose-hybrid.yml \
-	up -d
+	up -d \
+	--remove-orphans
 
 echo "\n### START: Show a list of container ##########"
 docker ps -a

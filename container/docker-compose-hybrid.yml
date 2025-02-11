@@ -9,8 +9,8 @@ services:
       POSTGRES_DB: ${PG_DB}
       POSTGRES_USER: ${PG_USER}
       POSTGRES_PASSWORD: ${PG_PASS}
-#    networks:
-#      - internal
+    networks:
+      - internal
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres}"]
       interval: 5s
@@ -18,21 +18,21 @@ services:
 
   migration-hybrid:
     container_name: kong-migration-hybrid
-    image: kong:3.7.1
+    image: &kongImage kong:3.7.1
     command: /bin/sh -c 'kong migrations bootstrap'
     environment:
       KONG_DATABASE: ${DB_TYPE}
       KONG_PG_HOST: ${PG_HOST_HYBRID}
       KONG_PG_PASSWORD: ${PG_PASS}
-#    networks:
-#      - internal
+    networks:
+      - internal
     depends_on:
       database-hybrid:
         condition: service_healthy
 
   gateway-hybrid-cp:
     container_name: kong-gateway-hybrid-cp
-    image: kong:3.7.1
+    image: *kongImage
     environment:
       KONG_ROLE: control_plane
       KONG_DATABASE: ${DB_TYPE}
@@ -55,9 +55,9 @@ services:
       - 127.0.0.1:9001:9001
       - 127.0.0.1:9002:8002
       - 127.0.0.1:9444:9444
-#    networks:
-#      - internal
-#      - external
+    networks:
+      - internal
+      - external
     restart: always
     depends_on:
       database-hybrid:
@@ -65,7 +65,7 @@ services:
 
   gateway-hybrid-dp:
     container_name: kong-gateway-hybrid-dp
-    image: kong:3.7.1
+    image: *kongImage
     environment:
       KONG_ROLE: data_plane
       KONG_DATABASE: "off"
@@ -82,9 +82,9 @@ services:
     ports:
       - 9443:9443
       - 9000:9000
-#    networks:
-#      - internal
-#      - external
+    networks:
+      - internal
+      - external
     restart: always
     depends_on:
       database-hybrid:
