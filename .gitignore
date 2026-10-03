@@ -1,6 +1,7 @@
 
 *.swp
 
+container/models/
 container/gateway-hybrid/
 development/plugin/*/.busted
 development/plugin/*/.editorconfig
