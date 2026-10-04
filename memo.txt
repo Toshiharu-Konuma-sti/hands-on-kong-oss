@@ -1,0 +1,34 @@
+
+## ollama
+
+time curl -N -v http://localhost:11434/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "qwen2.5:1.5b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "AIの将来性について30字程度で教えて"
+      }
+    ],
+    "stream": false
+  }'
+
+## api gateway
+curl -v http://localhost:8000/wp-json/wp/v2/posts
+
+curl -v -u abc:12345 http://localhost:8000/sios/techlab/basic-auth
+
+
+## ai gateway
+
+curl -v \
+  http://localhost:8000/ai/ollama/chat \
+  -H "Content-Type: application/json" \
+  -d '{"messages":[{"role":"user","content":"AIの将来性について30字程度で教えて"}]}' \
+  | jq
+
+curl -v \
+  http://localhost:8000/ai/ollama/chat \
+  -H "Content-Type: application/json" \
+  -d '{"messages":[{"role":"user","content":"AIの将来性について30字程度で教えて"}] ,"stream":true}'

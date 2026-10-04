@@ -1,8 +1,8 @@
 _format_version: "3.0"
 routes:
-  - name: rt-sios-techlab-list
+  - name: rt-sios-techlab
     service:
       name: sv-sios-techlab
     paths:
       - /wp-json/wp/v2/posts
-    strip_path: false
+    strip_path: true

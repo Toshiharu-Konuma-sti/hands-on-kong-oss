@@ -1,0 +1,16 @@
+_format_version: "3.0"
+plugins:
+  - name: ai-proxy
+    route: rt-ai-ollama-chat
+    config:
+      route_type: llm/v1/chat
+      # Ollamaは認証不要だが、ai-proxyのopenaiプロバイダはauthヘッダ設定が必須なためダミー値を設定
+      auth:
+        header_name: Authorization
+        header_value: Bearer ollama-local
+      model:
+        provider: openai
+        name: qwen2.5:1.5b
+        options:
+          # OllamaのOpenAI互換エンドポイントへ直接向ける
+          upstream_url: http://ollama:11434/v1/chat/completions

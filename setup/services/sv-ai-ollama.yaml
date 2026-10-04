@@ -1,0 +1,4 @@
+_format_version: "3.0"
+services:
+  - name: sv-ai-ollama
+    url: http://ollama:11434

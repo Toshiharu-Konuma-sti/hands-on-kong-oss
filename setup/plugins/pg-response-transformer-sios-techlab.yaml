@@ -1,0 +1,33 @@
+_format_version: "3.0"
+# WordPress/CDN側が付与する冗長なセキュリティ系ヘッダーを除去し、体験をすっきりさせる
+plugins:
+  - name: response-transformer
+    route: rt-sios-techlab
+    config:
+      remove:
+        headers:
+          - Content-Security-Policy
+          - Strict-Transport-Security
+          - X-Frame-Options
+          - X-XSS-Protection
+          - Referrer-Policy
+          - Host-Header
+          - X-Robots-Tag
+          - X-ac
+          - Alt-Svc
+          - Server-Timing
+  - name: response-transformer
+    route: rt-sios-techlab-auth
+    config:
+      remove:
+        headers:
+          - Content-Security-Policy
+          - Strict-Transport-Security
+          - X-Frame-Options
+          - X-XSS-Protection
+          - Referrer-Policy
+          - Host-Header
+          - X-Robots-Tag
+          - X-ac
+          - Alt-Svc
+          - Server-Timing
