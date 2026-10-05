@@ -8,7 +8,13 @@ plugins:
         querystring:
           - "_fields:id,date,title"
   - name: request-transformer
-    route: rt-sios-techlab-auth
+    route: rt-sios-techlab-basic-auth
+    config:
+      add:
+        querystring:
+          - "_fields:id,date,title"
+  - name: request-transformer
+    route: rt-sios-techlab-hmac-auth
     config:
       add:
         querystring:

@@ -11,6 +11,8 @@ read REQ_URL
 
 printf "Enter your Request Method (e.g.: GET) and press [ENTER]: \n"
 read REQ_METHOD
+# 未入力時はcurl等のデフォルトに合わせてGETにする(空のままだとrequest-lineの署名がずれて401になる)
+REQ_METHOD=${REQ_METHOD:-GET}
 
 printf "Enter your Request Body and press [ENTER]: \n"
 read REQ_BODY

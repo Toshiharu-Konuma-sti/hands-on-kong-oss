@@ -17,7 +17,22 @@ plugins:
           - Alt-Svc
           - Server-Timing
   - name: response-transformer
-    route: rt-sios-techlab-auth
+    route: rt-sios-techlab-basic-auth
+    config:
+      remove:
+        headers:
+          - Content-Security-Policy
+          - Strict-Transport-Security
+          - X-Frame-Options
+          - X-XSS-Protection
+          - Referrer-Policy
+          - Host-Header
+          - X-Robots-Tag
+          - X-ac
+          - Alt-Svc
+          - Server-Timing
+  - name: response-transformer
+    route: rt-sios-techlab-hmac-auth
     config:
       remove:
         headers:

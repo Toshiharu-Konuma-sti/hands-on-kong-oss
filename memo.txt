@@ -14,10 +14,46 @@ time curl -N -v http://localhost:11434/v1/chat/completions \
     "stream": false
   }'
 
+## up stream
+
+- https://tech-lab.sios.jp/wp-json/wp/v2/posts
+- https://tech-lab.sios.jp/wp-json/wp/v2/posts/55016
+
 ## api gateway
+
+### normal
+
 curl -v http://localhost:8000/wp-json/wp/v2/posts
 
+### basic auth
 curl -v -u abc:12345 http://localhost:8000/sios/techlab/basic-auth
+
+### hmac auth
+
+$ ./tools/my-hmac.sh
+Enter your Username and press [ENTER]:
+abc
+Enter your Secret and press [ENTER]:
+12345
+Enter your Request URL (e.g.: https://example.com:8443/test) and press [ENTER]:
+http://localhost:8000/sios/techlab/hmac-auth
+Enter your Request Method (e.g.: GET) and press [ENTER]:
+GET
+Enter your Request Body and press [ENTER]:
+
+*********************************************************************
+* Include the following headers in your HMAC Auth request to Kong:
+**********************************************************************
+Date: Mon, 05 Oct 2026 14:46:03 UTC
+Authorization: hmac username="abc", algorithm="hmac-sha256", headers="date request-line host", signature="0FH+kx4QihEffqyET+8wKwgPD2VKNeKsuS1fsARvoFI="
+
+
+curl -v \
+-H "Date: Mon, 05 Oct 2026 14:46:03 UTC" \
+-H 'Authorization: hmac username="abc", algorithm="hmac-sha256", headers="date request-line host", signature="0FH+kx4QihEffqyET+8wKwgPD2VKNeKsuS1fsARvoFI="' \
+http://localhost:8000/sios/techlab/hmac-auth | jq
+
+
 
 
 ## ai gateway
@@ -32,3 +68,4 @@ curl -v \
   http://localhost:8000/ai/ollama/chat \
   -H "Content-Type: application/json" \
   -d '{"messages":[{"role":"user","content":"AIの将来性について30字程度で教えて"}] ,"stream":true}'
+
