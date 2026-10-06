@@ -76,3 +76,33 @@ plugins:
           - X-ac
           - Alt-Svc
           - Server-Timing
+  - name: response-transformer
+    route: rt-sios-techlab-oauth2-auth-code
+    config:
+      remove:
+        headers:
+          - Content-Security-Policy
+          - Strict-Transport-Security
+          - X-Frame-Options
+          - X-XSS-Protection
+          - Referrer-Policy
+          - Host-Header
+          - X-Robots-Tag
+          - X-ac
+          - Alt-Svc
+          - Server-Timing
+  - name: response-transformer
+    route: rt-sios-techlab-oauth2-client-cred
+    config:
+      remove:
+        headers:
+          - Content-Security-Policy
+          - Strict-Transport-Security
+          - X-Frame-Options
+          - X-XSS-Protection
+          - Referrer-Policy
+          - Host-Header
+          - X-Robots-Tag
+          - X-ac
+          - Alt-Svc
+          - Server-Timing

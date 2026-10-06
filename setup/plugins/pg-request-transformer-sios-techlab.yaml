@@ -31,3 +31,15 @@ plugins:
       add:
         querystring:
           - "_fields:id,date,title"
+  - name: request-transformer
+    route: rt-sios-techlab-oauth2-auth-code
+    config:
+      add:
+        querystring:
+          - "_fields:id,date,title"
+  - name: request-transformer
+    route: rt-sios-techlab-oauth2-client-cred
+    config:
+      add:
+        querystring:
+          - "_fields:id,date,title"

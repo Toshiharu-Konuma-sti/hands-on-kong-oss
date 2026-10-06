@@ -1,0 +1,11 @@
+_format_version: "3.0"
+plugins:
+  - name: oauth2
+    route: rt-sios-techlab-oauth2-client-cred
+    config:
+      enable_client_credentials: true
+      provision_key: my-provision-key
+      mandatory_scope: true
+      scopes:
+        - posts.read
+        - posts.write

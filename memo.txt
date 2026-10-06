@@ -67,6 +67,48 @@ curl -v \
 -H 'apikey: my-api-key' \
 http://localhost:8000/sios/techlab/key-auth
 
+### oauth2 auth (authorization code grant)
+
+# oauth2プラグインはHTTPS必須のため8443を使う(-kで自己署名証明書を許容)
+BASE=https://localhost:8443/sios/techlab/oauth2-auth-code
+
+# 1. 認可コードの取得(ユーザ認証・同意後にバックエンドが行う想定の処理)
+curl -sk $BASE/oauth2/authorize \
+  --data "client_id=my-client-id" \
+  --data "response_type=code" \
+  --data "scope=posts.read" \
+  --data "provision_key=my-provision-key" \
+  --data "authenticated_userid=taro.sios" | jq
+# => {"redirect_uri":"http://localhost:8000/?code=XXXX"} の code を「CODE」へ控える
+
+# 2. アクセストークンの取得
+curl -sk $BASE/oauth2/token \
+  --data "client_id=my-client-id" \
+  --data "client_secret=my-client-secret" \
+  --data "grant_type=authorization_code" \
+  --data "code=${CODE}" \
+  --data "redirect_uri=http://localhost:8000/" | jq
+# => access_token を「ACTOKEN」へ控える
+
+# 3. アクセストークンでAPIを呼ぶ
+curl -kv -H "Authorization: Bearer ${ACTOKEN}" $BASE | jq
+
+### oauth2 auth (client credentials grant)
+
+# ユーザが介在しないため、認可コードの取得は不要。クライアント自身の資格情報でトークンを取得する
+BASE=https://localhost:8443/sios/techlab/oauth2-client-cred
+
+# 1. アクセストークンの取得
+curl -sk $BASE/oauth2/token \
+  --data "client_id=my-client-id" \
+  --data "client_secret=my-client-secret" \
+  --data "grant_type=client_credentials" \
+  --data "scope=posts.read" | jq
+# => access_token を「ACTOKEN」へ控える
+
+# 2. アクセストークンでAPIを呼ぶ
+curl -kv -H "Authorization: Bearer ${ACTOKEN}" $BASE | jq
+
 
 
 ## ai gateway

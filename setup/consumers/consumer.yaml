@@ -14,3 +14,9 @@ consumers:
         secret: my-secret
     keyauth_credentials:
       - key: my-api-key
+    oauth2_credentials:
+      - name: my-app-001
+        client_id: my-client-id
+        client_secret: my-client-secret
+        redirect_uris:
+          - http://localhost:8000/
