@@ -47,12 +47,25 @@ Enter your Request Body and press [ENTER]:
 Date: Mon, 05 Oct 2026 14:46:03 UTC
 Authorization: hmac username="abc", algorithm="hmac-sha256", headers="date request-line host", signature="0FH+kx4QihEffqyET+8wKwgPD2VKNeKsuS1fsARvoFI="
 
-
 curl -v \
 -H "Date: Mon, 05 Oct 2026 14:46:03 UTC" \
 -H 'Authorization: hmac username="abc", algorithm="hmac-sha256", headers="date request-line host", signature="0FH+kx4QihEffqyET+8wKwgPD2VKNeKsuS1fsARvoFI="' \
 http://localhost:8000/sios/techlab/hmac-auth | jq
 
+### jwt auth
+
+b64() { openssl enc -base64 -A | tr '+/' '-_' | tr -d '='; }
+H=$(printf '{"alg":"HS256","typ":"JWT"}' | b64)
+P=$(printf '{"iss":"my-key"}' | b64)
+S=$(printf '%s.%s' "$H" "$P" | openssl dgst -sha256 -hmac my-secret -binary | b64)
+curl -v -H "Authorization: Bearer $H.$P.$S" http://localhost:8000/sios/techlab/jwt
+
+
+### api key auth
+
+curl -v \
+-H 'apikey: my-api-key' \
+http://localhost:8000/sios/techlab/key-auth
 
 
 

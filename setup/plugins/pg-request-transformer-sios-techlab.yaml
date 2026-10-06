@@ -19,3 +19,15 @@ plugins:
       add:
         querystring:
           - "_fields:id,date,title"
+  - name: request-transformer
+    route: rt-sios-techlab-jwt
+    config:
+      add:
+        querystring:
+          - "_fields:id,date,title"
+  - name: request-transformer
+    route: rt-sios-techlab-key-auth
+    config:
+      add:
+        querystring:
+          - "_fields:id,date,title"

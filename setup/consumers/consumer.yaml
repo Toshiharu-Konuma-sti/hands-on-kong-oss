@@ -1,5 +1,5 @@
 _format_version: "3.0"
-# Basic/HMAC認証体験用の動作確認アカウント(既存のcurl/JSONパイプラインと同じ資格情報を踏襲)
+
 consumers:
   - username: taro.sios
     basicauth_credentials:
@@ -8,3 +8,9 @@ consumers:
     hmacauth_credentials:
       - username: abc
         secret: "12345"
+    jwt_secrets:
+      - algorithm: HS256
+        key: my-key
+        secret: my-secret
+    keyauth_credentials:
+      - key: my-api-key
