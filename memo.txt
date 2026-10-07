@@ -118,6 +118,11 @@ for i in $(seq 1 7); do
   echo ---
 done
 
+### my-1st-plugin (自作プラグイン)
+
+# レスポンスヘッダ X-MyPlugin に、プラグインが外部APIから取得したurlが付く
+curl -s -D - -o /dev/null http://localhost:8000/sios/techlab/my-1st-plugin | grep -iE '^(HTTP|X-MyPlugin)'
+
 
 
 ## ai gateway
