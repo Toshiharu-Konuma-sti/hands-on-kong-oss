@@ -109,6 +109,15 @@ curl -sk $BASE/oauth2/token \
 # 2. アクセストークンでAPIを呼ぶ
 curl -kv -H "Authorization: Bearer ${ACTOKEN}" $BASE | jq
 
+### rate limiting (1分間5リクエストまで / IPごと)
+
+# 6回目以降は HTTP 429 (API rate limit exceeded) になる
+for i in $(seq 1 7); do
+  curl -s -o /dev/null -D - http://localhost:8000/sios/techlab/rate-limiting \
+    | grep -iE '^(HTTP|X-RateLimit-(Limit|Remaining)-Minute|Retry-After)'
+  echo ---
+done
+
 
 
 ## ai gateway

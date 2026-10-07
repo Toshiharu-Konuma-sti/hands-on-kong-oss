@@ -1,0 +1,9 @@
+_format_version: "3.0"
+# レート制限体験用: 公開ルートと同じservice(sv-sios-techlab)を流用し、パスだけ変えて区別する
+routes:
+  - name: rt-sios-techlab-rate-limiting
+    service:
+      name: sv-sios-techlab
+    paths:
+      - /sios/techlab/rate-limiting
+    strip_path: true

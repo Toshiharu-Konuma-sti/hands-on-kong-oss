@@ -1,0 +1,19 @@
+_format_version: "3.0"
+# クライアントIPごとに1分間5リクエストまで。カウンタはRedisで共有する
+plugins:
+  - name: rate-limiting
+    route: rt-sios-techlab-rate-limiting
+    config:
+      minute: 5
+      limit_by: ip
+      policy: redis
+      redis:
+        host: kong-redis
+        port: 6379
+        database: 1
+  - name: request-transformer
+    route: rt-sios-techlab-rate-limiting
+    config:
+      add:
+        querystring:
+          - "_fields:id,date,title"

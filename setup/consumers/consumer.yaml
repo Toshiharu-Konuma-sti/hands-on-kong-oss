@@ -18,5 +18,7 @@ consumers:
       - name: my-app-001
         client_id: my-client-id
         client_secret: my-client-secret
+        client_type: confidential
+        hash_secret: false
         redirect_uris:
           - http://localhost:8000/
