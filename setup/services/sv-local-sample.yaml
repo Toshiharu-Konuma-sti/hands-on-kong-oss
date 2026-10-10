@@ -1,0 +1,4 @@
+_format_version: "3.0"
+services:
+  - name: sv-local-sample
+    url: http://kong-ups-web/sample/index.json

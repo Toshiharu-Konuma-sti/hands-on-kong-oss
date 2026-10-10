@@ -113,7 +113,7 @@ curl -kv -H "Authorization: Bearer ${ACTOKEN}" $BASE | jq
 
 # 6回目以降は HTTP 429 (API rate limit exceeded) になる
 for i in $(seq 1 7); do
-  curl -s -o /dev/null -D - http://localhost:8000/sios/techlab/rate-limiting \
+  curl -s -o /dev/null -D - http://localhost:8000/local/sample/rate-limiting \
     | grep -iE '^(HTTP|X-RateLimit-(Limit|Remaining)-Minute|Retry-After)'
   echo ---
 done

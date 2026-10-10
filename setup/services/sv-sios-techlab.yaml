@@ -1,5 +1,4 @@
 _format_version: "3.0"
 services:
   - name: sv-sios-techlab
-    # urlに実エンドポイントまで含める(strip_path:trueの各ルートは常にこのpathへ到達する)
     url: https://tech-lab.sios.jp/wp-json/wp/v2/posts
