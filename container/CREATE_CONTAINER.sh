@@ -1,6 +1,5 @@
 #!/bin/sh
 
-clear
 S_TIME=$(date +%s)
 CUR_DIR=$(cd $(dirname $0); pwd)
 . $CUR_DIR/common.sh
@@ -15,6 +14,7 @@ destory_container()
 		-f ${_cur_dir}/docker-compose.yml \
 		-f ${_cur_dir}/docker-compose-ollama.yml \
 		down \
+		--volumes \
 		--remove-orphans
 #		-f ${_cur_dir}/docker-compose-hybrid.yml \
 }
@@ -77,6 +77,9 @@ case "$1" in
 	"list")
 		clear
 		show_list_container
+		;;
+	"info")
+		show_url
 		;;
 	"")
 		clear

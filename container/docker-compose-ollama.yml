@@ -94,9 +94,9 @@ services:
           echo "✅ $${model} ready"
         }
         register_qwen2 qwen2.5-1.5b.gguf qwen2.5:1.5b
-        register_qwen2 qwen2.5-3b.gguf   qwen2.5:3b
-        register_model tinyllama      tinyllama.gguf
-        register_model phi3:mini      phi3-mini.gguf
+        # register_qwen2 qwen2.5-3b.gguf   qwen2.5:3b
+        # register_model tinyllama      tinyllama.gguf
+        # register_model phi3:mini      phi3-mini.gguf
         register_model nomic-embed-text nomic-embed-text.gguf
         echo '✅ All models ready'
         echo ''

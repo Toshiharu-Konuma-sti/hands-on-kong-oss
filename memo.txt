@@ -130,7 +130,7 @@ curl -s -D - -o /dev/null http://localhost:8000/sios/techlab/my-1st-plugin | gre
 curl -v \
   http://localhost:8000/ai/ollama/chat \
   -H "Content-Type: application/json" \
-  -d '{"messages":[{"role":"user","content":"AIの将来性について30字程度で教えて"}]}' \
+  -d '{"messages":[{"role":"user","content":"AIの将来性について30字程度で教えて"}], "stream": false}' \
   | jq
 
 curl -v \

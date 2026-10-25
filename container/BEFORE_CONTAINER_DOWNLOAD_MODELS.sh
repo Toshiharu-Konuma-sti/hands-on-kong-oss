@@ -37,20 +37,20 @@ download "qwen2.5:1.5b" \
   "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf" \
   "qwen2.5-1.5b.gguf"
 
-# qwen2.5:3b  Q4_K_M  ~1.9 GB  (proxy007 decorator 専用 — 指示追従性能が必要)
-download "qwen2.5:3b" \
-  "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/resolve/main/qwen2.5-3b-instruct-q4_k_m.gguf" \
-  "qwen2.5-3b.gguf"
+#	# qwen2.5:3b  Q4_K_M  ~1.9 GB  (proxy007 decorator 専用 — 指示追従性能が必要)
+#	download "qwen2.5:3b" \
+#	  "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/resolve/main/qwen2.5-3b-instruct-q4_k_m.gguf" \
+#	  "qwen2.5-3b.gguf"
 
-# tinyllama  Q4_K_M  ~670 MB
-download "tinyllama" \
-  "https://huggingface.co/TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF/resolve/main/tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf" \
-  "tinyllama.gguf"
+#	# tinyllama  Q4_K_M  ~670 MB
+#	download "tinyllama" \
+#	  "https://huggingface.co/TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF/resolve/main/tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf" \
+#	  "tinyllama.gguf"
 
-# phi3:mini  Q4_K_M  ~2.2 GB  (Microsoft MIT ライセンス — proxy009 レスポンス変換専用)
-download "phi3:mini" \
-  "https://huggingface.co/bartowski/Phi-3-mini-4k-instruct-GGUF/resolve/main/Phi-3-mini-4k-instruct-Q4_K_M.gguf" \
-  "phi3-mini.gguf"
+#	# phi3:mini  Q4_K_M  ~2.2 GB  (Microsoft MIT ライセンス — proxy009 レスポンス変換専用)
+#	download "phi3:mini" \
+#	  "https://huggingface.co/bartowski/Phi-3-mini-4k-instruct-GGUF/resolve/main/Phi-3-mini-4k-instruct-Q4_K_M.gguf" \
+#	  "phi3-mini.gguf"
 
 # nomic-embed-text  Q8_0  ~270 MB  (埋め込みモデル — Q8 推奨)
 download "nomic-embed-text" \
