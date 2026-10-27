@@ -1,0 +1,9 @@
+_format_version: "3.0"
+# JWT認証体験用: 公開ルートと同じservice(sv-sios-techlab)を流用し、パスだけ変えて区別する
+routes:
+  - name: rt-sios-techlab-jwt
+    service:
+      name: sv-sios-techlab
+    paths:
+      - /sios/techlab/jwt
+    strip_path: true

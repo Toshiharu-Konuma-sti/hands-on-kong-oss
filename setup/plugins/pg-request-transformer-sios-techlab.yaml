@@ -1,0 +1,45 @@
+_format_version: "3.0"
+# WordPress REST APIの `_fields` を自動付与し、レスポンスを id/date/title に絞って体験しやすくする
+plugins:
+  - name: request-transformer
+    route: rt-sios-techlab
+    config:
+      add:
+        querystring:
+          - "_fields:id,date,title"
+  - name: request-transformer
+    route: rt-sios-techlab-basic-auth
+    config:
+      add:
+        querystring:
+          - "_fields:id,date,title"
+  - name: request-transformer
+    route: rt-sios-techlab-hmac-auth
+    config:
+      add:
+        querystring:
+          - "_fields:id,date,title"
+  - name: request-transformer
+    route: rt-sios-techlab-jwt
+    config:
+      add:
+        querystring:
+          - "_fields:id,date,title"
+  - name: request-transformer
+    route: rt-sios-techlab-key-auth
+    config:
+      add:
+        querystring:
+          - "_fields:id,date,title"
+  - name: request-transformer
+    route: rt-sios-techlab-oauth2-auth-code
+    config:
+      add:
+        querystring:
+          - "_fields:id,date,title"
+  - name: request-transformer
+    route: rt-sios-techlab-oauth2-client-cred
+    config:
+      add:
+        querystring:
+          - "_fields:id,date,title"

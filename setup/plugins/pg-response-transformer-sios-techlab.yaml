@@ -1,0 +1,108 @@
+_format_version: "3.0"
+# WordPress/CDN側が付与する冗長なセキュリティ系ヘッダーを除去し、体験をすっきりさせる
+plugins:
+  - name: response-transformer
+    route: rt-sios-techlab
+    config:
+      remove:
+        headers:
+          - Content-Security-Policy
+          - Strict-Transport-Security
+          - X-Frame-Options
+          - X-XSS-Protection
+          - Referrer-Policy
+          - Host-Header
+          - X-Robots-Tag
+          - X-ac
+          - Alt-Svc
+          - Server-Timing
+  - name: response-transformer
+    route: rt-sios-techlab-basic-auth
+    config:
+      remove:
+        headers:
+          - Content-Security-Policy
+          - Strict-Transport-Security
+          - X-Frame-Options
+          - X-XSS-Protection
+          - Referrer-Policy
+          - Host-Header
+          - X-Robots-Tag
+          - X-ac
+          - Alt-Svc
+          - Server-Timing
+  - name: response-transformer
+    route: rt-sios-techlab-hmac-auth
+    config:
+      remove:
+        headers:
+          - Content-Security-Policy
+          - Strict-Transport-Security
+          - X-Frame-Options
+          - X-XSS-Protection
+          - Referrer-Policy
+          - Host-Header
+          - X-Robots-Tag
+          - X-ac
+          - Alt-Svc
+          - Server-Timing
+  - name: response-transformer
+    route: rt-sios-techlab-jwt
+    config:
+      remove:
+        headers:
+          - Content-Security-Policy
+          - Strict-Transport-Security
+          - X-Frame-Options
+          - X-XSS-Protection
+          - Referrer-Policy
+          - Host-Header
+          - X-Robots-Tag
+          - X-ac
+          - Alt-Svc
+          - Server-Timing
+  - name: response-transformer
+    route: rt-sios-techlab-key-auth
+    config:
+      remove:
+        headers:
+          - Content-Security-Policy
+          - Strict-Transport-Security
+          - X-Frame-Options
+          - X-XSS-Protection
+          - Referrer-Policy
+          - Host-Header
+          - X-Robots-Tag
+          - X-ac
+          - Alt-Svc
+          - Server-Timing
+  - name: response-transformer
+    route: rt-sios-techlab-oauth2-auth-code
+    config:
+      remove:
+        headers:
+          - Content-Security-Policy
+          - Strict-Transport-Security
+          - X-Frame-Options
+          - X-XSS-Protection
+          - Referrer-Policy
+          - Host-Header
+          - X-Robots-Tag
+          - X-ac
+          - Alt-Svc
+          - Server-Timing
+  - name: response-transformer
+    route: rt-sios-techlab-oauth2-client-cred
+    config:
+      remove:
+        headers:
+          - Content-Security-Policy
+          - Strict-Transport-Security
+          - X-Frame-Options
+          - X-XSS-Protection
+          - Referrer-Policy
+          - Host-Header
+          - X-Robots-Tag
+          - X-ac
+          - Alt-Svc
+          - Server-Timing

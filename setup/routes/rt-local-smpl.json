@@ -1,9 +1,0 @@
-{
-  "name": "rt-local-smpl",
-  "service": {
-    "name": "sv-local-smpl"
-  },
-  "paths": [
-    "/local/smpl/"
-  ]
-}

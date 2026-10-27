@@ -1,0 +1,12 @@
+_format_version: "3.0"
+plugins:
+  - name: my-1st-plugin
+    instance_name: my-1st-plugin_rt-sios-techlab-my-1st-plugin
+    route: rt-sios-techlab-my-1st-plugin
+    # Kongが補完する既定値を明示しないと、decKが毎回差分として検出する
+    protocols:
+      - grpc
+      - grpcs
+      - http
+      - https
+    config: {}

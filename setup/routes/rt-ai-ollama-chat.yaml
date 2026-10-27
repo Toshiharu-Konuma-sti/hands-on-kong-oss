@@ -1,0 +1,7 @@
+_format_version: "3.0"
+routes:
+  - name: rt-ai-ollama-chat
+    service:
+      name: sv-ai-ollama
+    paths:
+      - /ai/ollama/chat

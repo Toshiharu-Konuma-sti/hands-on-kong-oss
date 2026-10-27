@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
 
   database:  
@@ -45,6 +43,9 @@ services:
       KONG_ADMIN_LISTEN: 0.0.0.0:8001, 0.0.0.0:8444 ssl
       KONG_ADMIN_GUI_URL: http://localhost:8002
       KONG_PLUGINS: bundled,my-1st-plugin
+      # 上流が大きなレスポンスヘッダーを返す場合の "upstream sent too big header" 対策
+      KONG_NGINX_PROXY_PROXY_BUFFER_SIZE: 16k
+      KONG_NGINX_PROXY_PROXY_BUFFERS: 4 16k
     volumes:
       - ../development/plugin/my-1st-plugin/kong/plugins/my-1st-plugin/:/usr/local/share/lua/5.1/kong/plugins/my-1st-plugin
     ports:

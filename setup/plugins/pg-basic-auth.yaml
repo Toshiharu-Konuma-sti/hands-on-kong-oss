@@ -1,0 +1,5 @@
+_format_version: "3.0"
+plugins:
+  - name: basic-auth
+    route: rt-sios-techlab-basic-auth
+    config: {}

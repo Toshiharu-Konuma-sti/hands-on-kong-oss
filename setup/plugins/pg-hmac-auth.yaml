@@ -1,0 +1,5 @@
+_format_version: "3.0"
+plugins:
+  - name: hmac-auth
+    route: rt-sios-techlab-hmac-auth
+    config: {}

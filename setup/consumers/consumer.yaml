@@ -1,0 +1,24 @@
+_format_version: "3.0"
+
+consumers:
+  - username: taro.sios
+    basicauth_credentials:
+      - username: abc
+        password: "12345"
+    hmacauth_credentials:
+      - username: abc
+        secret: "12345"
+    jwt_secrets:
+      - algorithm: HS256
+        key: my-key
+        secret: my-secret
+    keyauth_credentials:
+      - key: my-api-key
+    oauth2_credentials:
+      - name: my-app-001
+        client_id: my-client-id
+        client_secret: my-client-secret
+        client_type: confidential
+        hash_secret: false
+        redirect_uris:
+          - http://localhost:8000/

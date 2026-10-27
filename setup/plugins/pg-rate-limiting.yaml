@@ -1,0 +1,13 @@
+_format_version: "3.0"
+# クライアントIPごとに1分間5リクエストまで。カウンタはRedisで共有する
+plugins:
+  - name: rate-limiting
+    route: rt-local-sample-rate-limiting
+    config:
+      minute: 5
+      limit_by: ip
+      policy: redis
+      redis:
+        host: kong-redis
+        port: 6379
+        database: 1

@@ -1,0 +1,140 @@
+
+## ollama
+
+time curl -N -v http://localhost:11434/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "qwen2.5:1.5b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "AIの将来性について30字程度で教えて"
+      }
+    ],
+    "stream": false
+  }'
+
+## up stream
+
+- https://tech-lab.sios.jp/wp-json/wp/v2/posts
+- https://tech-lab.sios.jp/wp-json/wp/v2/posts/55016
+
+## api gateway
+
+### normal
+
+curl -v http://localhost:8000/wp-json/wp/v2/posts
+
+### basic auth
+curl -v -u abc:12345 http://localhost:8000/sios/techlab/basic-auth
+
+### hmac auth
+
+$ ./tools/my-hmac.sh
+Enter your Username and press [ENTER]:
+abc
+Enter your Secret and press [ENTER]:
+12345
+Enter your Request URL (e.g.: https://example.com:8443/test) and press [ENTER]:
+http://localhost:8000/sios/techlab/hmac-auth
+Enter your Request Method (e.g.: GET) and press [ENTER]:
+GET
+Enter your Request Body and press [ENTER]:
+
+*********************************************************************
+* Include the following headers in your HMAC Auth request to Kong:
+**********************************************************************
+Date: Mon, 05 Oct 2026 14:46:03 UTC
+Authorization: hmac username="abc", algorithm="hmac-sha256", headers="date request-line host", signature="0FH+kx4QihEffqyET+8wKwgPD2VKNeKsuS1fsARvoFI="
+
+curl -v \
+-H "Date: Mon, 05 Oct 2026 14:46:03 UTC" \
+-H 'Authorization: hmac username="abc", algorithm="hmac-sha256", headers="date request-line host", signature="0FH+kx4QihEffqyET+8wKwgPD2VKNeKsuS1fsARvoFI="' \
+http://localhost:8000/sios/techlab/hmac-auth | jq
+
+### jwt auth
+
+b64() { openssl enc -base64 -A | tr '+/' '-_' | tr -d '='; }
+H=$(printf '{"alg":"HS256","typ":"JWT"}' | b64)
+P=$(printf '{"iss":"my-key"}' | b64)
+S=$(printf '%s.%s' "$H" "$P" | openssl dgst -sha256 -hmac my-secret -binary | b64)
+curl -v -H "Authorization: Bearer $H.$P.$S" http://localhost:8000/sios/techlab/jwt
+
+
+### api key auth
+
+curl -v \
+-H 'apikey: my-api-key' \
+http://localhost:8000/sios/techlab/key-auth
+
+### oauth2 auth (authorization code grant)
+
+# oauth2プラグインはHTTPS必須のため8443を使う(-kで自己署名証明書を許容)
+BASE=https://localhost:8443/sios/techlab/oauth2-auth-code
+
+# 1. 認可コードの取得(ユーザ認証・同意後にバックエンドが行う想定の処理)
+curl -sk $BASE/oauth2/authorize \
+  --data "client_id=my-client-id" \
+  --data "response_type=code" \
+  --data "scope=posts.read" \
+  --data "provision_key=my-provision-key" \
+  --data "authenticated_userid=taro.sios" | jq
+# => {"redirect_uri":"http://localhost:8000/?code=XXXX"} の code を「CODE」へ控える
+
+# 2. アクセストークンの取得
+curl -sk $BASE/oauth2/token \
+  --data "client_id=my-client-id" \
+  --data "client_secret=my-client-secret" \
+  --data "grant_type=authorization_code" \
+  --data "code=${CODE}" \
+  --data "redirect_uri=http://localhost:8000/" | jq
+# => access_token を「ACTOKEN」へ控える
+
+# 3. アクセストークンでAPIを呼ぶ
+curl -kv -H "Authorization: Bearer ${ACTOKEN}" $BASE | jq
+
+### oauth2 auth (client credentials grant)
+
+# ユーザが介在しないため、認可コードの取得は不要。クライアント自身の資格情報でトークンを取得する
+BASE=https://localhost:8443/sios/techlab/oauth2-client-cred
+
+# 1. アクセストークンの取得
+curl -sk $BASE/oauth2/token \
+  --data "client_id=my-client-id" \
+  --data "client_secret=my-client-secret" \
+  --data "grant_type=client_credentials" \
+  --data "scope=posts.read" | jq
+# => access_token を「ACTOKEN」へ控える
+
+# 2. アクセストークンでAPIを呼ぶ
+curl -kv -H "Authorization: Bearer ${ACTOKEN}" $BASE | jq
+
+### rate limiting (1分間5リクエストまで / IPごと)
+
+# 6回目以降は HTTP 429 (API rate limit exceeded) になる
+for i in $(seq 1 7); do
+  curl -s -o /dev/null -D - http://localhost:8000/local/sample/rate-limiting \
+    | grep -iE '^(HTTP|X-RateLimit-(Limit|Remaining)-Minute|Retry-After)'
+  echo ---
+done
+
+### my-1st-plugin (自作プラグイン)
+
+# レスポンスヘッダ X-MyPlugin に、プラグインが外部APIから取得したurlが付く
+curl -s -D - -o /dev/null http://localhost:8000/sios/techlab/my-1st-plugin | grep -iE '^(HTTP|X-MyPlugin)'
+
+
+
+## ai gateway
+
+curl -v \
+  http://localhost:8000/ai/ollama/chat \
+  -H "Content-Type: application/json" \
+  -d '{"messages":[{"role":"user","content":"AIの将来性について30字程度で教えて"}], "stream": false}' \
+  | jq
+
+curl -v \
+  http://localhost:8000/ai/ollama/chat \
+  -H "Content-Type: application/json" \
+  -d '{"messages":[{"role":"user","content":"AIの将来性について30字程度で教えて"}] ,"stream":true}'
+
