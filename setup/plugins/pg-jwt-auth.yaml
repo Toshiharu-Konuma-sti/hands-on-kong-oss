@@ -2,4 +2,5 @@ _format_version: "3.0"
 plugins:
   - name: jwt
     route: rt-sios-techlab-jwt
-    config: {}
+    config:
+      key_claim_name: iss

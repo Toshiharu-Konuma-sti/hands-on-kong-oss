@@ -2,6 +2,7 @@ services:
 
   database-hybrid:  
     container_name: kong-database-hybrid
+    hostname: kong-database-hybrid
     image: postgres:13
     environment:
       POSTGRES_DB: ${PG_DB}
@@ -16,6 +17,7 @@ services:
 
   migration-hybrid:
     container_name: kong-migration-hybrid
+    hostname: kong-migration-hybrid
     image: &kongImage kong:3.7.1
     command: /bin/sh -c 'kong migrations bootstrap'
     environment:
@@ -30,6 +32,7 @@ services:
 
   gateway-hybrid-cp:
     container_name: kong-gateway-hybrid-cp
+    hostname: kong-gateway-hybrid-cp
     image: *kongImage
     environment:
       KONG_ROLE: control_plane
@@ -63,6 +66,7 @@ services:
 
   gateway-hybrid-dp:
     container_name: kong-gateway-hybrid-dp
+    hostname: kong-gateway-hybrid-dp
     image: *kongImage
     environment:
       KONG_ROLE: data_plane
