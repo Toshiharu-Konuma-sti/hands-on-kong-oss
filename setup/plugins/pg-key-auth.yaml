@@ -2,4 +2,6 @@ _format_version: "3.0"
 plugins:
   - name: key-auth
     route: rt-sios-techlab-key-auth
-    config: {}
+    config:
+      key_names:
+        - x-api-key

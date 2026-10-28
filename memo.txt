@@ -64,7 +64,7 @@ curl -v -H "Authorization: Bearer $H.$P.$S" http://localhost:8000/sios/techlab/j
 ### api key auth
 
 curl -v \
--H 'apikey: my-api-key' \
+-H 'x-api-key: my-api-key' \
 http://localhost:8000/sios/techlab/key-auth
 
 ### oauth2 auth (authorization code grant)
