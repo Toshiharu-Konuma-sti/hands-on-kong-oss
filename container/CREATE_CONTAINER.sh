@@ -57,7 +57,8 @@ show_url()
 /************************************************************
  * Information:
  * - Access to each tools with the URL below.
- *   - Kong Manager OSS: http://localhost:8002
+ *   - Kong Manager OSS: http://localhost:8002  for Traditional mode
+ *   - Kong Manager OSS: http://localhost:9002  for Hybrid mode
  *   - Redis Commander:  http://localhost:18081
  *   - Ollama:           http://localhost:11434
  ***********************************************************/

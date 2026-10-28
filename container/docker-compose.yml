@@ -2,6 +2,7 @@ services:
 
   database:  
     container_name: kong-database
+    hostname: kong-database
     image: postgres:13
     environment:
       POSTGRES_DB: ${PG_DB}
@@ -16,6 +17,7 @@ services:
 
   migration:
     container_name: kong-migration
+    hostname: kong-migration
     image: &kongImage kong:3.7.1
     command: /bin/sh -c 'kong migrations bootstrap'
     environment:
@@ -30,6 +32,7 @@ services:
 
   gateway:
     container_name: kong-gateway
+    hostname: kong-gateway
     image: *kongImage
     environment:
       KONG_DATABASE: ${DB_TYPE}
@@ -64,6 +67,7 @@ services:
 
   ups-web:
     container_name: kong-ups-web
+    hostname: kong-ups-web
     image: httpd:2.4
     volumes:
       - ./ups-web/htdocs:/usr/local/apache2/htdocs
@@ -74,12 +78,14 @@ services:
 
   redis:
     container_name: kong-redis
+    hostname: kong-redis
     image: redis:7.4.2
     networks:
       - internal
 
   rediscommander:
     container_name: kong-rediscommander
+    hostname: kong-rediscommander
     image: rediscommander/redis-commander:redis-commander-210
     ports:
       - 18081:8081
