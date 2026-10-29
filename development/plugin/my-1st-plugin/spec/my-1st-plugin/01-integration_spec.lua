@@ -72,7 +72,7 @@ for _, strategy in helpers.all_strategies() do
        assert.response(r).has.status(200)
 
        -- now validate and retrieve the expected response header 
-       -- X: local header_value = assert.response(r).has.header("X-MyPlugin")
+       -- X: local header_value = assert.response(r).has.header("X-Kong-MyPlugin")
        local header_value = assert.response(r).has.header("X-CustomHeaderName")
 
        -- validate the value of that header
