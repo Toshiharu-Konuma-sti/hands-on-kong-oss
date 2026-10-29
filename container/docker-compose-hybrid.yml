@@ -14,6 +14,7 @@ services:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres}"]
       interval: 5s
       retries: 36
+    restart: unless-stopped
 
   migration-hybrid:
     container_name: kong-migration-hybrid
@@ -59,10 +60,10 @@ services:
     networks:
       - internal
       - external
-    restart: always
     depends_on:
       database-hybrid:
         condition: service_healthy
+    restart: unless-stopped
 
   gateway-hybrid-dp:
     container_name: kong-gateway-hybrid-dp
@@ -87,10 +88,10 @@ services:
     networks:
       - internal
       - external
-    restart: always
     depends_on:
       database-hybrid:
         condition: service_healthy
       gateway-hybrid-cp:
         condition: service_started
+    restart: unless-stopped
 
