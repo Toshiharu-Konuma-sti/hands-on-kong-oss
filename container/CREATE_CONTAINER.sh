@@ -44,7 +44,7 @@ generate_certificate()
 	docker run --rm \
 		--name kong-generate-keypair \
 		-v ${_cur_dir}/gateway-hybrid/cluster:/usr/local/kong/cluster \
-		kong:3.7.1 \
+		kong:3.9.4 \
 		/bin/sh -c "cd /usr/local/kong/cluster && kong hybrid gen_cert"
 }
 # }}}

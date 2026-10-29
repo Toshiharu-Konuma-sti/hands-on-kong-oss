@@ -18,7 +18,7 @@ services:
   migration-hybrid:
     container_name: kong-migration-hybrid
     hostname: kong-migration-hybrid
-    image: &kongImage kong:3.7.1
+    image: &kongImage kong:3.9.4
     command: /bin/sh -c 'kong migrations bootstrap'
     environment:
       KONG_DATABASE: ${DB_TYPE}
