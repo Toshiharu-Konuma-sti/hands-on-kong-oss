@@ -12,7 +12,7 @@ local schema = {
           {
             response_header_name = typedefs.header_name {
               required = false,
-              default = "X-MyPlugin"
+              default = "X-Kong-MyPlugin"
             }
           },
           {

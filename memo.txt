@@ -70,44 +70,55 @@ http://localhost:8000/sios/techlab/key-auth
 ### oauth2 auth (authorization code grant)
 
 # oauth2プラグインはHTTPS必須のため8443を使う(-kで自己署名証明書を許容)
-BASE=https://localhost:8443/sios/techlab/oauth2-auth-code
+BASE="https://localhost:8443/sios/techlab/oauth2-auth-code"
+CTID="my-client-id"
+CTST="my-client-secret"
+SCOP="posts.read"
+PVKY="my-provision-key"
+USRN="taro.sios"
 
 # 1. 認可コードの取得(ユーザ認証・同意後にバックエンドが行う想定の処理)
-curl -sk $BASE/oauth2/authorize \
-  --data "client_id=my-client-id" \
+AUTH_CODE=$(curl -vk ${BASE}/oauth2/authorize \
   --data "response_type=code" \
-  --data "scope=posts.read" \
-  --data "provision_key=my-provision-key" \
-  --data "authenticated_userid=taro.sios" | jq
-# => {"redirect_uri":"http://localhost:8000/?code=XXXX"} の code を「CODE」へ控える
+  --data "client_id=${CTID}" \
+  --data "redirect_uri=http://localhost:8000/" \
+  --data "authenticated_userid=${USRN}" \
+  --data "scope=${SCOP}" \
+  --data "provision_key=${PVKY}" \
+  | jq . | tee /dev/stderr \
+  | jq -r '.redirect_uri | capture("code=(?<code>[^&]+)").code')
 
 # 2. アクセストークンの取得
-curl -sk $BASE/oauth2/token \
-  --data "client_id=my-client-id" \
-  --data "client_secret=my-client-secret" \
+ACTOKEN=$(curl -vk $BASE/oauth2/token \
   --data "grant_type=authorization_code" \
-  --data "code=${CODE}" \
-  --data "redirect_uri=http://localhost:8000/" | jq
-# => access_token を「ACTOKEN」へ控える
+  --data "code=${AUTH_CODE}" \
+  --data "client_id=${CTID}" \
+  --data "client_secret=${CTST}" \
+  | jq . | tee /dev/stderr \
+  | jq -r '.access_token')
 
 # 3. アクセストークンでAPIを呼ぶ
-curl -kv -H "Authorization: Bearer ${ACTOKEN}" $BASE | jq
+curl -kv -H "Authorization: Bearer ${ACTOKEN}" ${BASE} | jq
 
 ### oauth2 auth (client credentials grant)
 
 # ユーザが介在しないため、認可コードの取得は不要。クライアント自身の資格情報でトークンを取得する
-BASE=https://localhost:8443/sios/techlab/oauth2-client-cred
+BASE="https://localhost:8443/sios/techlab/oauth2-client-cred"
+CTID="my-client-id"
+CTST="my-client-secret"
+SCOP="posts.read"
 
 # 1. アクセストークンの取得
-curl -sk $BASE/oauth2/token \
-  --data "client_id=my-client-id" \
-  --data "client_secret=my-client-secret" \
+ACTOKEN=$(curl -vk $BASE/oauth2/token \
   --data "grant_type=client_credentials" \
-  --data "scope=posts.read" | jq
-# => access_token を「ACTOKEN」へ控える
+  --data "client_id=${CTID}" \
+  --data "client_secret=${CTST}" \
+  --data "scope=${SCOP}" \
+  | jq . | tee /dev/stderr \
+  | jq -r '.access_token')
 
 # 2. アクセストークンでAPIを呼ぶ
-curl -kv -H "Authorization: Bearer ${ACTOKEN}" $BASE | jq
+curl -kv -H "Authorization: Bearer ${ACTOKEN}" ${BASE} | jq
 
 ### rate limiting (1分間5リクエストまで / IPごと)
 
@@ -119,6 +130,13 @@ for i in $(seq 1 7); do
 done
 
 ### my-1st-plugin (自作プラグイン)
+
+docker run --rm \
+  --network intra-net \
+  -v ~/handson/hands-on-kong-oss/development/plugin/my-1st-plugin/deck:/files \
+  -w /files \
+  -e DECK_KONG_ADDR=http://kong-gateway:8001 \
+  kong/deck:latest gateway apply pg-my-1st-plugin.yaml
 
 # レスポンスヘッダ X-MyPlugin に、プラグインが外部APIから取得したurlが付く
 curl -s -D - -o /dev/null http://localhost:8000/sios/techlab/my-1st-plugin | grep -iE '^(HTTP|X-MyPlugin)'
