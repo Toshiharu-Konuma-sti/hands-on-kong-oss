@@ -45,6 +45,24 @@ By leveraging Docker Compose and decK, you can instantly spin up a fully configu
 > A detailed step-by-step guide will be published as a blog article in the future.  
 > Until then, you can try the hands-on with the steps below. All commands are run from the repository root.
 
+**Table of Contents**
+
+- [Prerequisites](#prerequisites)
+- [1. Create containers](#1-create-containers)
+- [2. Set up gateway configuration](#2-set-up-gateway-configuration)
+- [3. Try the API gateway](#3-try-the-api-gateway)
+- [4. Try authentication plugins](#4-try-authentication-plugins)
+  - [Basic Auth](#basic-auth)
+  - [HMAC Auth](#hmac-auth)
+  - [JWT](#jwt)
+  - [API Key](#api-key)
+  - [OAuth 2.0 (Authorization Code Grant)](#oauth-20-authorization-code-grant)
+  - [OAuth 2.0 (Client Credentials Grant)](#oauth-20-client-credentials-grant)
+- [5. Try rate limiting](#5-try-rate-limiting)
+- [6. Try a custom plugin](#6-try-a-custom-plugin)
+- [7. Try the AI gateway](#7-try-the-ai-gateway)
+- [8. Clean up](#8-clean-up)
+
 ### Prerequisites
 
 - Docker / Docker Compose
