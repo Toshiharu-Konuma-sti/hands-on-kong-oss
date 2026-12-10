@@ -76,6 +76,17 @@ By leveraging Docker Compose and decK, you can instantly spin up a fully configu
 ./container/CREATE_CONTAINER.sh
 ```
 
+`container/models` must already exist and be writable and accessible by your user.
+Startup checks this before removing existing containers. Compose also disables
+automatic creation of this bind-mount directory to prevent root-owned directories.
+If you skip the optional pre-download, run `mkdir -p container/models` before
+creating containers; missing GGUF files still fall back to `ollama pull`.
+
+If `container/models` was previously created by Docker as root, check
+`ls -ld container/models`. For a directory intended for your user, repair it with
+`sudo chown "$(id -u):$(id -g)" container/models` before retrying.
+The `down`, `list`, and `info` subcommands do not require the directory.
+
 The script follows the log of `ollama-init` at the end. Press `Ctrl+C` once the model registration has finished.
 
 | Tool | URL |

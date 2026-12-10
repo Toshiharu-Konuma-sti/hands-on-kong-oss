@@ -24,6 +24,7 @@ case "$1" in
 		clear
 		start_banner
 		check_required_commands "docker"
+		check_models_dir $CUR_DIR
 		destory_container $CUR_DIR
 		generate_certificate $CUR_DIR
 		create_container $CUR_DIR

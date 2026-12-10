@@ -1,4 +1,25 @@
 
+# {{{ check_models_dir()
+# docker compose に自動作成(root所有)させないよう、事前に models ディレクトリを検証する
+# $1: the current directory
+check_models_dir()
+{
+	_cur_dir=$1
+	_models_dir=${_cur_dir}/models
+	echo "\n### START: Check the models directory ##########"
+	if [ ! -d "${_models_dir}" ]; then
+		echo "[ERROR] Model directory not found: ${_models_dir}" >&2
+		echo "Run ${_cur_dir}/BEFORE_CONTAINER_DOWNLOAD_MODELS.sh first." >&2
+		exit 1
+	fi
+	if [ ! -w "${_models_dir}" ] || [ ! -x "${_models_dir}" ]; then
+		echo "[ERROR] Model directory is not writable or accessible: ${_models_dir}" >&2
+		echo "Check its ownership and permissions with: ls -ld \"${_models_dir}\"" >&2
+		exit 1
+	fi
+}
+# }}}
+
 # {{{ destory_container()
 destory_container()
 {
