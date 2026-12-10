@@ -9,7 +9,12 @@ services:
       - OLLAMA_DEBUG=1
     volumes:
       - ollama-data:/root/.ollama
-      - ./models:/models:ro   # ollama create 用: GGUF をサーバー側ファイルシステムから参照する
+      - type: bind
+        source: ./models
+        target: /models
+        read_only: true
+        bind:
+          create_host_path: false
     ports:
       - "11434:11434"
     networks:
@@ -36,7 +41,12 @@ services:
     environment:
       - OLLAMA_HOST=http://ollama:11434
     volumes:
-      - ./models:/models:ro   # BEFORE_CONTAINER_DOWNLOAD_MODELS.sh で事前ダウンロードした GGUF を参照 (サーバー側に同じパスでマウント済み)
+      - type: bind
+        source: ./models
+        target: /models
+        read_only: true
+        bind:
+          create_host_path: false
     entrypoint:
       - "/bin/sh"
       - "-c"

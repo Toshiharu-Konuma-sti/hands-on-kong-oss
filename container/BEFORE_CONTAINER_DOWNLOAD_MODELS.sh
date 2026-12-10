@@ -8,16 +8,35 @@
 # =============================================================================
 set -u
 
+# {{{ show_start_message()
+show_start_message()
+{
+	echo "============================================================"
+	echo "  Model download — $(date '+%Y-%m-%d %H:%M:%S')"
+	echo "  Destination: ${MODELS_DIR}"
+	echo "============================================================"
+}
+# }}}
+
+# {{{ show_finish_message()
+show_finish_message()
+{
+	echo ""
+	echo "🎉 All models downloaded to: ${MODELS_DIR}"
+	echo "   Next step: ./CREATE_CONTAINER.sh"
+}
+# }}}
+
+S_TIME=$(date +%s)
 CUR_DIR="$(cd "$(dirname "$0")" && pwd)"
 . "${CUR_DIR}/common.sh"
+
+start_banner
 
 MODELS_DIR="${CUR_DIR}/models"
 mkdir -p "${MODELS_DIR}"
 
-echo "============================================================"
-echo "  Model download — $(date '+%Y-%m-%d %H:%M:%S')"
-echo "  Destination: ${MODELS_DIR}"
-echo "============================================================"
+show_start_message
 
 # qwen2.5:1.5b  Q4_K_M  ~1.0 GB  (Apache 2.0 — HF認証不要)
 download_model "qwen2.5:1.5b" \
@@ -49,6 +68,6 @@ download_model "nomic-embed-text" \
   "${MODELS_DIR}" \
   "nomic-embed-text.gguf"
 
-echo ""
-echo "🎉 All models downloaded to: ${MODELS_DIR}"
-echo "   Next step: ./CREATE_CONTAINER.sh"
+show_finish_message
+
+finish_banner $S_TIME
