@@ -29,8 +29,8 @@ case "$1" in
 		create_container $CUR_DIR
 		show_list_container
 		show_url
-		finish_banner $S_TIME
 		time docker logs -f ollama-init
+		finish_banner $S_TIME
 		;;
 	*)
 		show_usage
