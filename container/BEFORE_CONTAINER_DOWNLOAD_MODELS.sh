@@ -62,11 +62,11 @@ download_model "qwen2.5:1.5b" \
 #	  "${MODELS_DIR}" \
 #	  "phi3-mini.gguf"
 
-# nomic-embed-text  Q8_0  ~270 MB  (埋め込みモデル — Q8 推奨)
-download_model "nomic-embed-text" \
-  "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF/resolve/main/nomic-embed-text-v1.5.Q8_0.gguf" \
-  "${MODELS_DIR}" \
-  "nomic-embed-text.gguf"
+#	# nomic-embed-text  Q8_0  ~270 MB  (埋め込みモデル — Q8 推奨)
+#	download_model "nomic-embed-text" \
+#	  "https://huggingface.co/nomic-ai/nomic-embed-text-v1.5-GGUF/resolve/main/nomic-embed-text-v1.5.Q8_0.gguf" \
+#	  "${MODELS_DIR}" \
+#	  "nomic-embed-text.gguf"
 
 show_finish_message
 
